@@ -1,6 +1,6 @@
 GNU gettext is a widely used collection of tools for easily writing
 programs that can be easily localized. The GNU gettext system dates since
-the 70s and is very mature -- many people are familiar with it, and
+the early 90s is very mature -- many people are familiar with it, and
 especially, many translators exist around the world who know how to use
 the gettext tools to translate programs. GNU gettext 'libintl' itself is
 written in C and thus is fairly portable.
@@ -93,8 +93,9 @@ for each language need to be compiled into a binary format
 compatible with libintl. GNU gettext specifies that translations
 are stored on disk in an optimized hash-table structure, using
 some architecture-dependent format (i.e. depends on endianness
-and such.) This format was fixed in the 1970s and cannot change
-without breaking compatiblity. Files in this format are marked
+and such.) This format was fixed in the 90s and cannot change
+without breaking compatibility with libintl and the many other
+tools that read mo files. Files in this format are marked
 with the `.mo` extension (machine-object).
 
   Since the `.mo` files are dependent on the target architecture,
@@ -115,16 +116,16 @@ time you compile the program.
 Step 4 is the place where, IMHO, the train goes a bit off the
 tracks.
 
-The decision to introduce a binary format may have made alot of
-sense in 1970, when computers were much slower and had much less
-working memory. GNU Gettext libintl is used by a wide variety of
+The decision to introduce a binary format may have made sense
+when computers were much slower and had much less working memory.
+GNU Gettext libintl is used by a wide variety of
 programs, some of which are like `sed` and are meant to start
-and run to completion in less than a second typically.
+and run to completion in much less than a second typically.
 Using a binary format for translation cataloges ensures that the
 overhead of localizing `sed` will be minimal.
 
-For programs that run on modern hardware, and run for longer than
-a few seconds, though, the overhead of parsing a po-file is
+However, for programs that run on modern hardware, and run for
+longer than a few seconds, the overhead of parsing a po-file is
 typically negligible.
 
 And what are the costs we pay of using mo files?
