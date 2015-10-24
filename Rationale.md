@@ -51,7 +51,7 @@ which should be translated using a 'translation marker'.
 Traditionally, these string literals are prefixed with the `_`
 symbol in the source code.
 
-    _ "Hello World!"
+      _ "Hello World!"
 
   In C / C++, the `_` symbol is then defined using the C preprocessor
 to be a macro which calls the `gettext` function from libintl.
