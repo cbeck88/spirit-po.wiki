@@ -262,15 +262,6 @@ then spirit-po may be more attractive.
 not be thrilled about adding a dependency on compiled
 boost.)
 
-Unlike libintl, boost::locale, etc., spirit-po is the kind
-of library which you know will do its work without trying
-to talk to the filesystem or the operating system behind
-your back. It will only do exactly what it promises, in a
-self-contained way. That means, you have to solve the
-problem yourself of determining the locale and actually
-loading the po-files into memory, but we feel this modular
-design is simpler and more comfortable anyways.
-
 ## Conclusion
 
 spirit-po is intended as an alternative to locale and libintl
@@ -278,6 +269,9 @@ for applications where an *extremely* simple and light-weight
 implementation is desired -- where not using mo files is a
 big plus, and you don't particularly want a library that
 talks to the OS or to the filesystem directly itself.
+spirit-po is the kind of library which does only what it says
+on the tin, in a self-contained way -- you can rely on it not
+to try to talk to the filesystem or the OS behind your back.
 
 Thus spirit-po is not an all-in-one i18n solution, you'll
 still have to determine the locale yourself etc. But it gets
