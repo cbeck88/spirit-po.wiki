@@ -3,7 +3,7 @@ programs that can be easily localized. The GNU gettext system dates since
 the early 90s is very mature -- many people are familiar with it, and
 especially, many translators exist around the world who know how to use
 the gettext tools to translate programs. GNU gettext 'libintl' itself is
-written in C and thus is fairly portable.
+written in C and thus is quite portable.
 
 This library was written in an attempt to improve on some sore spots in
 the GNU gettext system without losing the benefits -- especially, to make
@@ -13,8 +13,7 @@ order to avoid some bugs that otherwise cannot be fixed so far as I know.
 Especially, this library was written with programs that target both
 native platforms and emscripten / asm.js in mind. When using more exotic
 cross-compiler toolchains, it becomes a lot more attractive to use a
-simple header-only library than to try to adapt the build-system of some
-ancient program, or of a complex modern library like boost itself.
+simple header-only library, to keep your build system simple.
 
 To fully explain what this library is and what it does, it's helpful to
 give a broad overview of GNU gettext itself first.
@@ -27,22 +26,43 @@ string literal in the source code and, printing it, assigning it to a
 dialog, whatever. Programmers are taught to do this even in their very
 first hello world program.
 
-When writing localized programs, this is wrong -- the string instead
-needs to be translated first. This means, the program must have at its
-disposal a catalog of translated messages to look up, for any language
-it might be used in. On top of this, the catalog cannot be made once
-and set in stone -- programmers often need to create new messages that
-the program can display, and they should not have to fill out a ticket
-or write someone an email for each new string.
+```
+int main() {
+  std::cout << "Hello World!" << std::endl;
+}
+```
+
+When writing localized programs, this code is broken -- it displays
+a message to the user which has not been translated(!). The code needs
+to be fixed (according to GNU gettext) by marking the string for
+translation.
+
+```
+int main() {
+  std::cout << _("Hello World!") << std::endl;
+}
+```
+
+Why? For one, the code must be modified so that before proceeding to
+std::cout, the string passes through a translation catalog. However,
+besides this, the program also must have at its disposal a catalog of
+the actual translations, for any language it might be used in. This 
+catalog needs to be updated and maintained -- it cannot be made once
+and set in stone, or, only made at the 'end of development' of the
+project. Programmers often need to create new messages that the
+program can display, and they should not have to fill out a ticket or
+write someone an email for each new string. An automatic system is
+needed to detect changes in the code that change the messages that
+the translators must target.
 
 Gettext is designed so that as much as possible, programmers can use
 the same workflow they use when writing non-i18n programs, and the
-process of creating the translation catalogues can proceed
-transparently to them.
+process of creating and maintaining the translation catalogues can
+proceed transparently to them.
 
 This requires many small, and individually very simple, changes to
-the development process, and ultimately to the build system, in the
-GNU gettext system.
+the 'usual' development process, and ultimately to the build system,
+in the GNU gettext system.
 
 1. Translatable strings are marked.
 
@@ -70,22 +90,19 @@ to a list in a special format.
 extension. This is the list of 'needed' strings.
 
   Scripts like this already exist for a wide variety of languages.
+  Additionally, a very mature tool `xgettext` exists which can parse
+the source code of a large number of languages and extract marked
+strings, and it can also be reconfigured easily to recognize
+different / additional markers.
 
 3. Translators go to work
 
   Translation teams for each language then translate each of
 the strings. They produce a `po` file, marked with the `.po`
 extension.
-
-  Usually, there are multiple independent translators, and for
-logistical reasons a central `po` file exists which gets updates
-from different individuals. Gettext provides a number of tools,
-msgmerge and such, which allow merging translations from one
-translator into a master file, and also, updating a po file when
-the master `.pot` template file changes (new strings are needed
-or old strings are no longer needed). In modern projects, all
-these tasks are handled by a service like Transifex which the
-individual translators login to.
+  There are some logistical problems associated to merging the
+work of various translators, and GNU provides many gettext
+utility programs for this. The details are out of scope here.
 
 4. Translations are loaded
 
@@ -202,7 +219,7 @@ There is no way to 'merge' two text domains in memory -- libintl
 isn't built with that in mind, its job is to zip through these
 pre-built search structures rapidly. libintl is not designed
 with the idea that the programmer wants to know explicitly if
-a string was found in a paritcular catalog. Instead, the gettext
+a string was found in a particular catalog. Instead, the gettext
 function is supposed to take a string, and return a translated
 form if found in the catalog, and return the input otherwise.
 
@@ -210,7 +227,7 @@ In some programs, it's more natural if instead, translations
 can be spread over many `.mo` files and then merged into one
 master database which can be queried easily. In spirit-po this
 is much simpler and easier to arrange directly, while in
-gettext it's very poorly supported
+gettext it's very poorly supported.
 
 ### Difficulties with libintl itself
 
@@ -244,6 +261,15 @@ then spirit-po may be more attractive.
 (If you are targetting emscripten for instance, you may
 not be thrilled about adding a dependency on compiled
 boost.)
+
+Unlike libintl, boost::locale, etc., spirit-po is the kind
+of library which you know will do its work without trying
+to talk to the filesystem or the operating system behind
+your back. It will only do exactly what it promises, in a
+self-contained way. That means, you have to solve the
+problem yourself of determining the locale and actually
+loading the po-files into memory, but we feel this modular
+design is simpler and more comfortable anyways.
 
 ## Conclusion
 
