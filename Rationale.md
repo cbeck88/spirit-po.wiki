@@ -1,6 +1,8 @@
-GNU gettext is a widely used collection of tools for easily writing
-programs that can be easily localized. The GNU gettext system dates since
-the early 90s is very mature -- many people are familiar with it, and
+GNU gettext is a widely used collection of tools for writing internationalized
+programs.
+
+The GNU gettext system dates since
+the early 90s, and is very mature -- many people are familiar with it, and
 especially, many translators exist around the world who know how to use
 the gettext tools to translate programs. GNU gettext 'libintl' itself is
 written in C and thus is quite portable.
@@ -82,9 +84,8 @@ current locale.
 
 2. Marked strings are extracted
 
-  A script is created to extract translated strings automatically
-from the source code. Each string literal marked with `_` is added
-to a list in a special format.
+  A script is created to extract marked strings automatically
+from the source code.
 
   The list is stored in a `po-template` file, marked with the `.pot`
 extension. This is the list of 'needed' strings.
@@ -101,8 +102,8 @@ different / additional markers.
 the strings. They produce a `po` file, marked with the `.po`
 extension.
   There are some logistical problems associated to merging the
-work of various translators, and GNU provides many gettext
-utility programs for this. The details are out of scope here.
+work of various translators, and GNU provides many utilities
+for this. The details are out of scope here.
 
 4. Translations are loaded
 
@@ -122,7 +123,7 @@ them into your version control system. By contrast, the `po`
 files, which are UTF-8 and human readable, can be and usually are.
 
   To obtain the mo files then, everyone who builds your project
-needs to download or compile the special GNU gettext msgfmt tool
+needs to download or compile the special GNU gettext 'msgfmt' tool
 which converts po files to mo files.
 
   Usually, msgfmt is then integrated into the build system for
@@ -168,13 +169,18 @@ take care of actually updating the po / mo files.
 
 However, even greater problems arise when we want to use the
 system to allow *users* to generate new translated content.
-For instance, suppose that we are writing a program that curates
-an electronic art gallery. Users want to be able to upload images
-or movies, together with a short caption, and additionally, they
-want to be able to provide translations for these captions in
-various langauges. Or, suppose users are creating mod content for
-a game, and want to be able to mark strings translatable within
-their content, and ship translations with their content.
+An obvious use-case is, players want to create mod content for a
+game. The game code / content itself is written using i18n
+techniques and so is translated to many languages, but what about
+the mod content? It may happen that mod content can be translated
+into several languages by the modders, but then i18n system used
+by the main game needs to be capable of incorporating their
+translations. As a different example, suppose that we are writing
+a program that curates an electronic art gallery. Users want to
+be able to upload images or movies, together with a short caption,
+and additionally, they want to be able to provide translations for
+these captions in various languages, and hire their own
+translators to do this.
 
 These users have big headaches caused by the mo system.
 Even if they obtain translations from translators, it's not
@@ -182,7 +188,9 @@ enough, because they now have to distribute mo files for every
 targetted architecture, for every targetted language.
 Because in the gettext system, msgfmt is generally run at compile
 time, if their content is not available at compile-time then it
-cannot be translated.
+cannot be translated, or, some kind of ad-hoc mo distribution
+network must be created to handle new translation content after
+compilation has occurred...
 
 These complexities are compounded by a design decision within
 libintl, which is that only a *single* mo file is active at any
