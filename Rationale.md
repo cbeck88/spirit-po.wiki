@@ -156,7 +156,16 @@ distribute the program (with translations). This requires everyone
 to obtain the gettext tools, and the build system must find them
 and run them.
 - If there is a bug / a string fails to translate, an opaque
-binary format now may obscure the reasons.
+binary format now may obscure the reasons. When using libintl,
+libintl itself expects the directory tree of the LC_MESSAGES to be
+arranged in a particular way, and gives the program no error if it
+cannot find translations. This leads GNU to give advice like "if it
+doesn't work then use `strace` over your entire program" in their
+FAQ: https://www.gnu.org/software/gettext/FAQ.html#integrating_noop
+With spirit-po, the library doesn't interact with the file-system,
+if the translator asks "why aren't my strings appearing, isn't it
+reading my translation file", *you* know the answer because *you*
+wrote the code the talks to the filesystem.
 - If a translator is working on translations and wants to see how
 the strings appear in your program, they now must understand how
 to work with mo files and how to use these tools at command-line
@@ -235,7 +244,7 @@ In some programs, it's more natural if instead, translations
 can be spread over many `.mo` files and then merged into one
 master database which can be queried easily. In spirit-po this
 is much simpler and easier to arrange directly, while in
-gettext it's very poorly supported.
+libintl it's very poorly supported.
 
 ### Difficulties with libintl itself
 
@@ -278,8 +287,7 @@ implementation is desired -- where not using mo files is a
 big plus, and you don't particularly want a library that
 talks to the OS or to the filesystem directly itself.
 spirit-po is the kind of library which does only what it says
-on the tin, in a self-contained way -- you can rely on it not
-to try to talk to the filesystem or the OS behind your back.
+on the tin, in a self-contained way.
 
 Thus spirit-po is not an all-in-one i18n solution, you'll
 still have to determine the locale yourself etc. But it gets
