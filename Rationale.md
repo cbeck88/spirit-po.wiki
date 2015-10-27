@@ -155,6 +155,13 @@ And what are the costs we pay of using mo files?
 distribute the program (with translations). This requires everyone
 to obtain the gettext tools, and the build system must find them
 and run them.
+- If a translator is working on translations and wants to see how
+the strings appear in your program, they now must understand how
+to work with mo files and how to use these tools at command-line
+in order to actually get the strings into the program. In
+practice, many translators have a hard time with this, and
+instead rely on the translation manager / central organization to
+take care of actually updating the po / mo files.
 - If there is a bug / a string fails to translate, an opaque
 binary format now may obscure the reasons. When using libintl,
 libintl itself expects the directory tree of the LC_MESSAGES to be
@@ -165,14 +172,7 @@ FAQ](https://www.gnu.org/software/gettext/FAQ.html#integrating_noop).
 With spirit-po, the library doesn't interact with the filesystem,
 if the translator asks "why aren't my strings appearing, isn't it
 reading my translation file", *you* know the answer because *you*
-wrote the code the talks to the filesystem.
-- If a translator is working on translations and wants to see how
-the strings appear in your program, they now must understand how
-to work with mo files and how to use these tools at command-line
-in order to actually get the strings into the program. In
-practice, many translators have a hard time with this, and
-instead rely on the translation manager / central organization to
-take care of actually updating the po / mo files.
+wrote the code that the talks to the filesystem.
 
 ### Difficulties with user-generated translations
 
