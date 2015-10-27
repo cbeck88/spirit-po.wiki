@@ -160,8 +160,8 @@ binary format now may obscure the reasons. When using libintl,
 libintl itself expects the directory tree of the LC_MESSAGES to be
 arranged in a particular way, and gives the program no error if it
 cannot find translations. This leads GNU to give advice like "if it
-doesn't work then use `strace` over your entire program" in their
-FAQ: https://www.gnu.org/software/gettext/FAQ.html#integrating_noop
+doesn't work then use `strace` over your entire program" [in their
+FAQ](https://www.gnu.org/software/gettext/FAQ.html#integrating_noop).
 With spirit-po, the library doesn't interact with the filesystem,
 if the translator asks "why aren't my strings appearing, isn't it
 reading my translation file", *you* know the answer because *you*
