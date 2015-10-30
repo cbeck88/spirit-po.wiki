@@ -281,7 +281,13 @@ boost.)
 
 ## Conclusion
 
-spirit-po is intended as an alternative to locale and libintl
+> There is no formal specification of the PO format; instead, the related parts of the Gettext manual serve as its working definition.
+
+c.f. [Pology Documentation](http://pology.nedohodnik.net/doc/user/en_US/ch-poformat.html).
+
+spirit-po is a pretty simple library with a small scope. The only thing that would make it laborious to 'roll your own' is that we are reading a data format with no formal spec. To compensate for this, spirit-po has a pretty rigorous unit-testing and validation system, which validates the whole interface against libintl against a wide-range of different publicly available po files from a wide range of languages and FOSS projects.
+
+spirit-po is intended as an alternative to `boost::locale` and `libintl`
 for applications where an *extremely* simple and light-weight
 implementation is desired -- where not using mo files is a
 big plus, and you don't particularly want a library that
@@ -289,7 +295,6 @@ talks to the OS or to the filesystem directly itself.
 spirit-po is the kind of library which does only what it says
 on the tin, in a self-contained way.
 
-Thus spirit-po is not an all-in-one i18n solution, you'll
-still have to determine the locale yourself etc. But it gets
+Thus spirit-po is not an all-in-one i18n solution, but it gets
 you a big step of the way there, and it's very small,
 transparent, and configurable.
