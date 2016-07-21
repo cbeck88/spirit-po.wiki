@@ -126,9 +126,13 @@ files, which are UTF-8 and human readable, can be and usually are.
 needs to download or compile the special GNU gettext 'msgfmt' tool
 which converts po files to mo files.
 
-  Usually, msgfmt is then integrated into the build system for
+  Usually, `msgfmt` is then integrated into the build system for
 the project, so that all of the translations are compiled each
 time you compile the program.
+
+Documentation in GNU gettext:
+* https://www.gnu.org/software/gettext/manual/html_node/Files.html#Files
+* https://www.gnu.org/software/gettext/manual/html_node/MO-Files.html#MO-Files
 
 ## Drawbacks
 
