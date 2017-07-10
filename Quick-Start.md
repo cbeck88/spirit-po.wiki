@@ -1,0 +1,1 @@
+*Read this if you don't know anything about gettext.*
